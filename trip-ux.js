@@ -42,13 +42,6 @@
     };
     sync();
     window.addEventListener('hashchange', sync);
-    all('.day-step').forEach(step => {
-      if (step.closest('.day')?.id.match(/^d\d+$/)) {
-        const link = make('a', t('所有日期', 'All dates'), 'trip-ux-all');
-        link.href = '#trip-day-cards';
-        step.append(link);
-      }
-    });
   }
   const checklist = find('#trip-checklist');
   if (checklist) {
@@ -143,14 +136,6 @@
       feedback.textContent = t('無法自動複製，可長按上方文字手動複製。', 'Could not copy automatically. Touch and hold the text to copy it.');
     }
   });
-  for (const card of all('#trip-stays .stay-card')) {
-    const name = find('h3', card)?.textContent.trim();
-    const address = find('dd', card)?.textContent.trim();
-    if (!name || !address) continue;
-    const show = button(t('出示英文地址', 'Show address'), 'trip-ux-show');
-    (find('.stay-actions', card) || card).append(show);
-    show.addEventListener('click', () => open(t('給司機或櫃檯看', 'Hotel address'), name, address, '', show));
-  }
   const baggage = t('出示英文｜行李只掛 MCT', 'Show baggage request · MCT only');
   const attachBaggage = container => {
     if (!container) return;

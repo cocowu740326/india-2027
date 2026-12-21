@@ -3,7 +3,6 @@
 .trip-ux-button:hover,.trip-ux-select:hover{background:#e6f1e9}
 .trip-ux-button:focus-visible,.trip-ux-select:focus-visible{outline:3px solid #995724;outline-offset:2px}
 .trip-date-heading .trip-ux-select{max-width:min(55vw,14rem);min-width:0;font-size:.875rem}
-.day-step .trip-ux-all{justify-content:center;text-align:center}
 .trip-ux-progress{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .75rem;margin:10px 0;color:#194c45;font-size:.875rem}
 .trip-ux-progress progress{width:8rem;height:.7rem;accent-color:#205c59}
 .trip-ux-show{margin:10px 0 3px}
@@ -17,7 +16,6 @@
 .trip-ux-dialog .trip-ux-hint{font-size:.9rem;color:#4c5b5d}
 .trip-ux-dialog [hidden]{display:none!important}
 .trip-ux-dialog .trip-ux-feedback{margin:.5rem 0 0;font-size:.9rem;color:#194c45}
-@media(max-width:420px){.day-step .trip-ux-all{order:3;flex:1 1 100%;margin:0!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
-@media print{.trip-ux-button,.trip-ux-select,.trip-ux-all,.trip-ux-dialog{display:none!important}}
+@media print{.trip-ux-button,.trip-ux-select,.trip-ux-dialog{display:none!important}}
 @media(max-width:520px){.trip-date-heading.trip-ux-date-ready>span{display:none}}
