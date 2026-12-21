@@ -5,7 +5,6 @@
 .back-top{display:block;text-align:right;color:#205c59;font-size:13px;padding-top:18px;text-decoration:none}
 #lounges article p{line-height:1.75;margin-top:7px}#lounges article strong{color:#963d35}#lounges article h3{color:#205c59}
 </style><style>.flight-detail{margin-top:7px;padding:9px 11px;border-left:3px solid #bd8b53;background:rgba(189,139,83,.09);border-radius:4px;font-size:.92em;line-height:1.6}</style><style>
-.prep-link{background:#963d35!important}
 #trip-prep .prep-intro{margin:6px 0 14px}
 #trip-prep .prep-alert{margin:14px 0;padding:12px 14px;border-left:4px solid #963d35;border-radius:9px;background:#f5e2d8;line-height:1.7}
 #trip-prep .prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -61,7 +60,7 @@
 #trip-dates a{flex-shrink:0}
 #trip-dates #trip-today{position:sticky;left:0;z-index:1;background:#205c59;color:#fff;font-weight:700;box-shadow:4px 0 6px #f7efdf}
 #trip-dates a[aria-current="date"]{border-color:#205c59;color:#205c59;font-weight:700}
-#trip-dates #trip-today[aria-current="date"]{color:#fff}
+#trip-dates #trip-today[aria-current="location"],#trip-dates .prep-link[aria-current="location"]{background:#963d35;color:#fff}
 .day[id]{scroll-margin-top:70px}
 .day-step,.route-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .day-step{justify-content:space-between;margin:9px 0 12px}
@@ -306,7 +305,18 @@ document.addEventListener("click",function(event){
 (function(){
   var starts=[1800460800000,1800547200000,1800648000000,1800729000000,1800815400000,1800901800000,1800988200000,1801074600000,1801161000000,1801252800000,1801324800000,1801411200000];
   var shortcut=document.getElementById("trip-today");
+  var prepShortcut=document.querySelector("#trip-dates .prep-link");
+  var prepSection=document.getElementById("trip-prep");
   var dates=Array.prototype.slice.call(document.querySelectorAll('#trip-day-cards a')).filter(function(link){return link!==shortcut;});
+  function updateShortcuts(){
+    var anchor=document.getElementById(location.hash.slice(1));
+    var current=anchor&&location.hash===shortcut.hash?shortcut:
+      anchor&&prepSection.contains(anchor)?prepShortcut:null;
+    [shortcut,prepShortcut].forEach(function(link){
+      if(link===current)link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  }
   function refresh(){
     var now=Date.now();
     var days=Math.floor((starts[0]+28800000)/86400000)-Math.floor((now+28800000)/86400000);
@@ -318,10 +328,12 @@ document.addEventListener("click",function(event){
     dates.forEach(function(link,i){if(i===index)link.setAttribute("aria-current","date");else link.removeAttribute("aria-current");});
     shortcut.href=index>=0?"#d"+index:"#d0";
     shortcut.textContent=index>=0?"Today "+dates[index].querySelector("time").textContent:"Trip start";
+    updateShortcuts();
   }
   refresh();
   document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh();});
   window.addEventListener("pageshow",refresh);
+  window.addEventListener("hashchange",updateShortcuts);
   window.setInterval(refresh,30000);
 }());
 </script><script id="language-switch-script">(function(){var a=document.querySelector(".language-switch a"),base=a.getAttribute("href");function update(){a.setAttribute("href",base+location.hash);}update();window.addEventListener("hashchange",update);}());</script>
