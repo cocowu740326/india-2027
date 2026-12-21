@@ -182,6 +182,7 @@ main.quick-open>:not(.trip-quick-panel){display:none}
 </style><link href="./trip-ux.css?v=3" rel="stylesheet">
 <style>.event-labels{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;margin-bottom:5px}.event-labels .type{margin-bottom:0}.meal-rating{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0;line-height:1.4;font-size:.875rem}.meal-rating a{display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .5rem;border:1px solid #d8c7ac;border-radius:.42rem;background:#fffaf0;color:#54432a;text-underline-offset:.18em}.meal-rating a:hover{border-color:#8e6a36}.meal-rating a:focus-visible{outline:2px solid #755326;outline-offset:2px}.meal-photo-credit{font-size:.875rem;margin:-.2rem 0 .65rem;color:#5f5549}</style>
 <style id="trip-shopping-style">
+body.shopping-only-view header .language-switch{display:none}
 #trip-dates .shopping-link{color:#205c59;border-color:#719488;background:#f2faf4;font-weight:750}
 #trip-shopping .shopping-summary{margin:.45rem 0 1rem;line-height:1.65}
 #trip-shopping{background:transparent;border:0;padding:0;overflow:visible}
@@ -403,6 +404,7 @@ function route(){
  var anchor=key&&document.getElementById(key);
  var view=panels.find(function(p){return p.id===key||(anchor&&p.contains(anchor));});
  main.classList.toggle("quick-open",Boolean(view));
+ document.body.classList.toggle("shopping-only-view",Boolean(view&&view.id==="trip-shopping"));
  panels.forEach(function(p){p.hidden=p!==view;});
  var active=view?view.id:(key==="trip-prep"||key==="trip-checklist"?"trip-prep":"trip-dates");
  bar.querySelectorAll("a").forEach(function(a){if(a.hash==="#"+active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
