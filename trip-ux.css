@@ -1,0 +1,22 @@
+/* Shared, progressive mobile enhancements for both trip languages. */
+.trip-ux-button,.trip-ux-select{min-height:44px;border:1px solid #597d72;border-radius:11px;background:#f4faf6;color:#194c45;padding:.48rem .75rem;font:inherit;font-weight:700;cursor:pointer;line-height:1.3}
+.trip-ux-button:hover,.trip-ux-select:hover{background:#e6f1e9}
+.trip-ux-button:focus-visible,.trip-ux-select:focus-visible{outline:3px solid #995724;outline-offset:2px}
+.trip-date-heading .trip-ux-select{max-width:min(55vw,14rem);min-width:0;font-size:.875rem}
+.day-step .trip-ux-all{justify-content:center;text-align:center}
+.trip-ux-progress{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .75rem;margin:10px 0;color:#194c45;font-size:.875rem}
+.trip-ux-progress progress{width:8rem;height:.7rem;accent-color:#205c59}
+.trip-ux-show{margin:10px 0 3px}
+.trip-ux-dialog{box-sizing:border-box;width:min(34rem,calc(100% - 24px));max-height:85vh;border:1px solid #aa855c;border-radius:18px;padding:20px;color:#233c4b;background:#fffbf3;box-shadow:0 16px 60px #29262355;overflow:auto}
+.trip-ux-dialog::backdrop{background:#1d2b2bcc}
+.trip-ux-dialog form{display:flex;justify-content:flex-end;margin:0 0 8px}
+.trip-ux-dialog h2{margin:0 0 8px;color:#963d35;font-size:1.02rem}
+.trip-ux-dialog p{overflow-wrap:anywhere}
+.trip-ux-dialog .trip-ux-primary{font-size:clamp(1.35rem,5.6vw,2rem);font-weight:740;line-height:1.35;margin:0 0 .6rem}
+.trip-ux-dialog .trip-ux-detail{font-size:1.11rem;line-height:1.5;margin:.6rem 0}
+.trip-ux-dialog .trip-ux-hint{font-size:.9rem;color:#4c5b5d}
+.trip-ux-dialog [hidden]{display:none!important}
+.trip-ux-dialog .trip-ux-feedback{margin:.5rem 0 0;font-size:.9rem;color:#194c45}
+@media(max-width:420px){.day-step .trip-ux-all{order:3;flex:1 1 100%;margin:0!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media print{.trip-ux-button,.trip-ux-select,.trip-ux-all,.trip-ux-dialog{display:none!important}}
