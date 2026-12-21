@@ -20,3 +20,4 @@
 @media(max-width:420px){.day-step .trip-ux-all{order:3;flex:1 1 100%;margin:0!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 @media print{.trip-ux-button,.trip-ux-select,.trip-ux-all,.trip-ux-dialog{display:none!important}}
+@media(max-width:520px){.trip-date-heading.trip-ux-date-ready>span{display:none}}

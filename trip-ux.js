@@ -20,11 +20,12 @@
   if (dateHeading && dates.length) {
     const select = make('select', '', 'trip-ux-select');
     select.setAttribute('aria-label', t('跳到指定日期與城市', 'Jump to a date and city'));
-    select.append(new Option(t('選日期 ▾', 'Choose date ▾'), ''));
+    select.append(new Option(t('選日期', 'Choose date'), ''));
     for (const a of dates) {
       const info = [find('time', a), find('.trip-card-city', a)].map(el => el?.textContent.trim()).filter(Boolean);
       select.append(new Option(info.join(' · '), a.hash));
     }
+    dateHeading.classList.add('trip-ux-date-ready');
     dateHeading.append(select);
     select.addEventListener('change', () => {
       if (!select.value) return;
