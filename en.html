@@ -406,6 +406,7 @@ document.addEventListener("click",function(event){
 var main=document.querySelector("main"), bar=document.querySelector(".quick-bar"), panels=Array.from(document.querySelectorAll(".trip-quick-panel"));
 if(!main||!bar)return;
 var locale=document.documentElement.lang==="en"?"en":"zh-TW";
+var flightMenuNavigation=false;
 function route(){
  var key=location.hash.slice(1);
  var anchor=key&&document.getElementById(key);
@@ -426,13 +427,25 @@ function route(){
      else link.removeAttribute("aria-current");
    });
  }
- if(view)requestAnimationFrame(function(){(selectedFlight?view:(anchor||view)).scrollIntoView({block:"start"});});
+ if(view&&!flightMenuNavigation)requestAnimationFrame(function(){(selectedFlight?view:(anchor||view)).scrollIntoView({block:"start",behavior:selectedFlight?"instant":"auto"});});
 }
 route();
 window.addEventListener("hashchange",function(){
  route();
  var target=document.getElementById(location.hash.slice(1));
- if(target&&!target.closest("#trip-flights .flight-card"))requestAnimationFrame(function(){target.scrollIntoView({block:"start"});});
+ if(target&&!flightMenuNavigation&&!target.closest("#trip-flights .flight-card"))requestAnimationFrame(function(){target.scrollIntoView({block:"start"});});
+});
+var flightMenu=document.querySelector("#trip-flights .flight-menu");
+if(flightMenu)flightMenu.addEventListener("click",function(e){
+ var link=e.target.closest("a");
+ if(!link||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(location.hash===link.hash)return;
+ var oldURL=location.href;
+ history.pushState(null,"",link.hash);
+ flightMenuNavigation=true;
+ try{window.dispatchEvent(new HashChangeEvent("hashchange",{oldURL:oldURL,newURL:location.href}));}
+ finally{flightMenuNavigation=false;}
 });
 bar.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(e){
  if(a.hash!==location.hash||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
