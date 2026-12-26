@@ -42,8 +42,8 @@ const sights = {
     4: [["景點","羊角村","Giethoorn","north-3","茅草屋沿狹窄運河排列，中間以小橋相連。當天訊息提到接著到羊角村，晚上回烏特勒支。","Thatched houses line narrow canals connected by footbridges. A same-day message mentioned Giethoorn after the castle and an evening return to Utrecht.","Giethoorn"]]
   },
   "07-31": {
-    2: [["景點","阿克馬起司市場","Alkmaar Cheese Market","north-4","Waagplein 廣場的起司搬運與稱重是看點，背景是歷史秤量所。原行程把它排在回阿姆斯特丹之後的早上。","At Waagplein, the historic weighing house forms the backdrop to cheese carrying and weighing. The itinerary put it on the morning back in Amsterdam.","Alkmaar Cheese Market"],["景點","贊丹風車村","Zaanse Schans","north-5","沿著贊河看風車、綠色木屋與河岸步道。風車隔水排列，走一段村內步道就能從不同角度看見。","Windmills, green wooden houses and a riverside trail line the Zaan. A short walk through the village offers different vantage points across the water.","Zaanse Schans"]],
-    9: [["活動","Our World Pride Opening Event","Our World Pride Opening Event","museum-6","7/31 晚上的活動票券留有紀錄，地點為 Lijnbaansgracht 運河旁的 Melkweg。","The July 31 evening ticket names Melkweg, the venue on the Lijnbaansgracht canal.","Melkweg Amsterdam"]]
+    5: [["景點","贊丹風車村","Zaanse Schans","north-5","沿著贊河看風車、綠色木屋與河岸步道。風車隔水排列，走一段村內步道就能從不同角度看見。","Windmills, green wooden houses and a riverside trail line the Zaan. A short walk through the village offers different vantage points across the water.","Zaanse Schans"]],
+    12: [["活動","Our World Pride Opening Event","Our World Pride Opening Event","museum-6","7/31 晚上的活動票券留有紀錄，地點為 Lijnbaansgracht 運河旁的 Melkweg。","The July 31 evening ticket names Melkweg, the venue on the Lijnbaansgracht canal.","Melkweg Amsterdam"]]
   },
   "08-01": {
     0: [["活動","WorldPride 運河遊行","WorldPride Canal Parade","north-6","阿姆斯特丹以水上船隊為特色的遊行。原行程留了下午在運河旁看彩虹主題船隊的時間。","Amsterdam’s parade moves by boat along the canals. The original itinerary set aside the afternoon for viewing the rainbow flotilla from the bank.","Prinsengracht Amsterdam"]]
