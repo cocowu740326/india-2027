@@ -106,12 +106,62 @@ function buildPoster(date, art, title, events, city) {
   return poster;
 }
 
+function restaurantLink(url, label) {
+  const link = node("a","",label);
+  link.href=url; link.target="_blank"; link.rel="noopener noreferrer";
+  return link;
+}
+function findRestaurant(place, title) {
+  const normalize = v => (v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const value = normalize(place);
+  const fallback = normalize(title);
+  return restaurantDetails.find(r => r.aliases.some(a => value.includes(normalize(a)))) ||
+    (!value ? restaurantDetails.find(r => r.aliases.some(a => fallback.includes(normalize(a)))) : null);
+}
+function restaurantRating(info, place) {
+  const block=node("div","restaurant-rating");
+  const headline=node("div","restaurant-score");
+  headline.append(node("strong","restaurant-stars","★ " + info.rating.toFixed(1) + " / 5"), node("span","restaurant-count",info.count.toLocaleString(lang ? "en-US" : "zh-TW") + (lang ? " reviews" : " 則評價")));
+  block.append(headline,node("p","restaurant-source",info.source[lang]),node("p","restaurant-review",(lang ? "Review summary: " : "綜合評價：") + info.review[lang]));
+  block.append(mapSearch(place,lang ? "Latest Google Maps listing" : "查看 Google Maps 最新評價"));
+  if (info.statusUrl) block.append(" · ",restaurantLink(info.statusUrl,lang ? "Current status" : "最新營業狀態"));
+  return block;
+}
+function restaurantMenu(key, info, label) {
+  if (!key || !travelMenus[key]) return null;
+  {
+    const details = node("details","event-menu");
+    details.append(node("summary","",label?.[lang] ?? (lang ? "Menu · English / Chinese" : "展開菜單｜中英文對照")));
+    for (const group of travelMenus[key]) {
+      details.append(node("h4","",group.name[lang]));
+      const list = node("ul","event-menu-list");
+      for (const [name,zh,en,price] of group.items) {
+        const item = node("li");
+        const label = node("div");
+        if (name) label.append(node("strong","",name));
+        label.append(node("span","event-menu-description",lang ? en + "｜" + zh : zh + "｜" + en));
+        item.append(label);
+        if (price != null) item.append(node("span","event-menu-price","€" + price));
+        list.append(item);
+      }
+      details.append(list);
+    }
+    const note = node("p","restaurant-source",lang ? "Selected published dishes and prices; not the original bill. No price shown where unverified." : "公開菜單精選餐點與參考價格，非當日帳單；未核實價格不填。");
+    details.append(note);
+    if (info?.menuUrl) details.append(restaurantLink(info.menuUrl,lang ? "Menu source" : "菜單來源／查看更多"));
+    return details;
+  }
+}
+
 function buildEvent(status, time, title, place, type, description, art, officialUrl, extras) {
   const event = node("div",extras?.alignTime ? "event event-keep-time-column" : "event");
   const content = node("div");
+  const restaurant = findRestaurant(place,title);
+  if (restaurant && !type) type = "餐飲";
   if (type) content.append(node("span","type",t(type)),document.createTextNode(" "));
   content.append(badge(status),node("strong","event-title",title));
   if (description) content.append(node("p","description",description));
+  if (restaurant) content.append(restaurantRating(restaurant,place || title));
   if (art) {
     const picture = node("img","spot-photo");
     picture.src = "spots/" + art + ".webp";
@@ -158,25 +208,8 @@ function buildEvent(status, time, title, place, type, description, art, official
     source.rel = "noopener noreferrer";
     content.append(" · ",source);
   }
-  if (extras?.menu) {
-    const details = node("details","event-menu");
-    details.append(node("summary","",extras.menuLabel?.[lang] ?? (lang ? "Sandwich menu · English / Chinese" : "展開三明治菜單｜中英文對照")));
-    for (const group of travelMenus[extras.menu]) {
-      details.append(node("h4","",group.name[lang]));
-      const list = node("ul","event-menu-list");
-      for (const [name,zh,en,price] of group.items) {
-        const item = node("li");
-        const label = node("div");
-        if (name) label.append(node("strong","",name));
-        label.append(node("span","event-menu-description",lang ? en + "｜" + zh : zh + "｜" + en));
-        item.append(label);
-        if (price != null) item.append(node("span","event-menu-price","€" + price));
-        list.append(item);
-      }
-      details.append(list);
-    }
-    content.append(details);
-  }
+  const menu = restaurantMenu(extras?.menu || restaurant?.key, restaurant, extras?.menuLabel);
+  if (menu) content.append(menu);
   event.append(node("div","time",time),content);
   return event;
 }
@@ -264,6 +297,12 @@ function renderOverview() {
     const heading = node("h3");
     heading.append(mapSearch(name.split(" / ")[0] + " " + city,name));
     card.append(node("span","data-date",city),heading,node("p","",lang ? en : zh),badge(status));
+    const restaurant = findRestaurant(name,city);
+    if (restaurant) {
+      card.append(restaurantRating(restaurant,name + " " + city));
+      const menu = restaurantMenu(restaurant.key,restaurant);
+      if (menu) card.append(menu);
+    }
     dining.append(card);
   }
 }

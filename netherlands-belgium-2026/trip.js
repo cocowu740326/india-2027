@@ -165,7 +165,7 @@ const trip = [
     ["record","09:00／22:30","布魯塞爾機場 BRU｜Alamo 取車、還車","Brussels Airport BRU · Alamo pick-up and return","Alamo Brussels Airport Zaventem",["Klook 訂單信列 7/27 當地時間 09:00 取車、22:30 還車。租車公司是 Alamo，和 Enterprise／National 共用抵達大廳櫃檯；預訂車型為福斯 Polo 或同級小型車。這是預訂時間，不是實際交車時間。 這次還車後因超過租車方案的包含里程而被額外收費（額度及金額未記錄）。下次租車務必先確認是否不限里程、每日或全程包含公里數及超額每公里費用，並按預計路線預留額外里程。","The Klook email lists July 27 pick-up at 09:00 and return at 22:30 local time. The booked supplier was Alamo, sharing the arrivals-hall desk with Enterprise and National. The reserved class was a Volkswagen Polo or similar. Times are from the booking, not actual handover times. We were later charged for exceeding the included rental mileage (allowance and charge not recorded). Next time, check whether mileage is unlimited, the daily or total included distance, and the excess charge per kilometre, and allow extra distance when planning the route.","https://www.enterprise.com/en/car-rental-locations/be/brussels-zaventem-airport-kba1.html",{"type":"交通"}]],
     ["record","","自駕前往迪南｜98.4 km・約 65 分鐘","Drive to Dinant · 98.4 km / about 65 min","Pont Charles de Gaulle, Dinant, Belgium",["BRU 機場取車後開往默茲河谷，抵達迪南市區後路邊停車。距離與時間以戴高樂橋附近為估算終點。","After collecting the car at BRU, we drove to the Meuse Valley and parked on the street in Dinant. Estimates use the bridge area as the destination.",null,{"type":"交通","links":[["自駕導航","Driving directions","https://www.google.com/maps/dir/?api=1&origin=Brussels%20Airport%20Zaventem%2C%20Belgium&destination=Pont%20Charles%20de%20Gaulle%2C%20Dinant%2C%20Belgium&travelmode=driving"]]}]],
     ["visit","","戴高樂橋與默茲河","Charles de Gaulle Bridge & the Meuse","Pont Charles de Gaulle, Dinant, Belgium",["停車後先步行走戴高樂橋，欣賞彩色薩克斯風雕塑、城堡與教堂景色。","After parking, we walked across the bridge with its colourful saxophone sculptures and enjoyed the citadel and church views.",null,{"type":"景點","photo":"museum-4.webp","caption":["AI 景點示意圖","AI-generated illustration"]}]],
-    ["visit","午餐","Solbrun 河景午餐","Lunch at Solbrun","Solbrun Dinant Belgium",["我們在 Solbrun 靠窗用餐，點了烤雜糧吐司三明治、綜合蔬菜沙拉、熱飲與小點心，窗外正是默茲河與戴高樂橋。三明治內餡與飲品品項未確認。","We had lunch by the window overlooking the Meuse and Charles de Gaulle Bridge: a toasted multigrain sandwich, mixed salad, a hot drink and a small sweet. The filling and exact drink are unconfirmed.",null,{"type":"餐飲","timeEn":"Lunch","photos":[{"photo":"solbrun-store.webp","caption":["Solbrun 店家資料（旅客提供的 Google 地圖截圖）","Solbrun listing (Google Maps screenshot supplied by traveler)"],"photoFit":"contain"},{"photo":"solbrun-lunch.webp","caption":["當日實拍：烤吐司三明治、沙拉與河景","Our lunch: toasted sandwich, salad and river view"],"photoFit":"contain"}]}]],
+    ["visit","午餐","Solbrun 河景午餐","Lunch at Solbrun","Solbrun Dinant Belgium",["我們在 Solbrun 靠窗用餐，點了烤雜糧吐司三明治、綜合蔬菜沙拉、熱飲與小點心，窗外正是默茲河與戴高樂橋。三明治內餡與飲品品項未確認。","We had lunch by the window overlooking the Meuse and Charles de Gaulle Bridge: a toasted multigrain sandwich, mixed salad, a hot drink and a small sweet. The filling and exact drink are unconfirmed.",null,{"type":"餐飲","timeEn":"Lunch","photos":[{"photo":"solbrun-lunch.webp","caption":["當日實拍：烤吐司三明治、沙拉與河景","Our lunch: toasted sandwich, salad and river view"],"photoFit":"contain"}]}]],
     ["record","","開車上山｜2.9 km・約 6 分鐘","Drive to the upper car park · 2.9 km / about 6 min","Chemin de la Citadelle 1, 5500 Dinant, Belgium",["從市區取車後直接開上山。參考導航經 Rue Saint-Jacques、Rue Pont d’Amour 轉入 Chemin de la Citadelle。地址：Chemin de la Citadelle 1, 5500 Dinant。城堡官網確認山頂有兩處免費停車場，不必走山下 408 級階梯或搭纜車。","We drove directly uphill. The mapped route follows Rue Saint-Jacques, Rue Pont d’Amour and Chemin de la Citadelle. Address: Chemin de la Citadelle 1, 5500 Dinant. The official site confirms two free upper car parks; no need to climb the 408 steps or ride the cable car.","https://www.citadellededinant.be/en/acces-parking",{"type":"交通","links":[["山頂停車場導航","Directions to upper car park","https://www.google.com/maps/dir/?api=1&origin=Pont%20Charles%20de%20Gaulle%2C%20Dinant%2C%20Belgium&destination=Chemin%20de%20la%20Citadelle%201%2C%205500%20Dinant%2C%20Belgium&travelmode=driving"]]}]],
     ["visit","","迪南城堡","Citadel of Dinant","Chemin de la Citadelle 1, 5500 Dinant, Belgium",["從山頂停車場進入城堡，俯瞰默茲河、聖母教堂及迪南市區。","We entered from the upper car park, visited the cliff-top fortress and looked down over the Meuse, collegiate church and town.","https://www.citadellededinant.be/en",{"type":"景點","photo":"border-3.webp","caption":["AI 景點示意圖","AI-generated illustration"]}]],
     ["record","","自駕前往杜爾布伊｜51.4 km・約 45 分鐘","Drive to Durbuy · 51.4 km / about 45 min","Durbuy old town, Belgium",["離開山頂停車場後開往杜爾布伊老城區。","After leaving the upper car park, we drove to Durbuy old town.",null,{"type":"交通","links":[["自駕導航","Driving directions","https://www.google.com/maps/dir/?api=1&origin=Chemin%20de%20la%20Citadelle%201%2C%205500%20Dinant%2C%20Belgium&destination=Durbuy%20old%20town%2C%20Belgium&travelmode=driving"]]}]],
@@ -240,6 +240,8 @@ const stays = [
 ];
 
 const food = [
+  ["Amsterdam","ZERO ZERO｜Nieuwe Spiegelstraat","市中心義式酸種三明治店，旅客實拍紀錄。","City-centre Italian sourdough sandwich shop recorded in the trip photos.","visit"],
+  ["Amsterdam","Foodhallen","De Hallen 美食廳晚餐備案。","De Hallen food court, planned dinner option.","plan"],
   ["Amsterdam","Restaurant Jottum","餐廳來信確認 7/31 到訪","July 31 visit supported by a restaurant email","visit"],
   ["Amsterdam","Kafé Kontrast","8/1 18:30 訂位。原筆記想試印尼與北歐風味","Booked for August 1 at 18:30. The notes highlighted Indonesian and Nordic flavors","record"],
   ["Amsterdam","Winkel 43","約旦區街角咖啡館，招牌是現烤荷式蘋果派","Jordaan corner café known for its freshly baked Dutch apple pie","visit"],
@@ -441,3 +443,945 @@ const travelMenus = {
     }
   ]
 };
+
+
+// Dining reference data. Ratings are snapshots, not personal scores.
+Object.assign(travelMenus, {
+  "jottum": [
+    {
+      "name": [
+        "地中海小菜",
+        "Mediterranean tapas"
+      ],
+      "items": [
+        [
+          "",
+          "蒜味美乃滋麵包",
+          "Bread with aioli",
+          5.25
+        ],
+        [
+          "",
+          "番茄烤麵包",
+          "Tomato toast",
+          6
+        ],
+        [
+          "",
+          "曼切戈羊奶起司",
+          "Manchego cheese",
+          8.5
+        ],
+        [
+          "",
+          "伊比利生火腿",
+          "Iberico ham",
+          10.5
+        ],
+        [
+          "",
+          "生蠔（4 顆）",
+          "Oysters (4)",
+          11.25
+        ],
+        [
+          "",
+          "菲力牛排佐胡椒醬",
+          "Grilled tenderloin with pepper sauce",
+          16.5
+        ],
+        [
+          "",
+          "烤羊排",
+          "Lamb chops",
+          15.75
+        ],
+        [
+          "",
+          "炸魷魚",
+          "Fried calamari",
+          8.75
+        ],
+        [
+          "",
+          "辣味鮮蝦",
+          "Piri-piri prawns",
+          12.5
+        ],
+        [
+          "",
+          "龍蝦可樂餅",
+          "Lobster croquettes",
+          8.25
+        ],
+        [
+          "",
+          "烤茄子起司",
+          "Eggplant parmigiana",
+          10.5
+        ],
+        [
+          "",
+          "西班牙辣薯塊",
+          "Patatas bravas",
+          6.75
+        ]
+      ]
+    }
+  ],
+  "kontrast": [
+    {
+      "name": [
+        "歷史晚餐菜單",
+        "Historical dinner menu"
+      ],
+      "items": [
+        [
+          "",
+          "瑞典煙燻淡菜奶油巴里米飯、炭烤鯖魚、草莓奶油三道式",
+          "Three-course menu: smoked mussels and Bali rice, grilled mackerel, strawberries and cream",
+          55
+        ],
+        [
+          "",
+          "酸種麵包與巴里奶油",
+          "Sourdough with Balinese butter",
+          7
+        ],
+        [
+          "",
+          "椰奶香料飯",
+          "Coconut rice",
+          5
+        ],
+        [
+          "",
+          "香料炸馬鈴薯",
+          "Spiced fried baby potatoes",
+          8
+        ],
+        [
+          "",
+          "布拉塔起司與烤蘆筍",
+          "Burrata and grilled asparagus",
+          16
+        ],
+        [
+          "",
+          "印尼甜醬烤雞",
+          "Grilled chicken semur",
+          17.5
+        ],
+        [
+          "",
+          "辣味淡菜",
+          "Chilli-marinated mussels",
+          16.5
+        ],
+        [
+          "",
+          "斑蘭麵包布丁",
+          "Pandan bread pudding brûlée",
+          11
+        ]
+      ]
+    }
+  ],
+  "winkel": [
+    {
+      "name": [
+        "早餐、午餐",
+        "Breakfast & lunch"
+      ],
+      "items": [
+        [
+          "",
+          "可頌",
+          "Croissant",
+          4.5
+        ],
+        [
+          "",
+          "優格碗",
+          "Yogurt bowl",
+          6.5
+        ],
+        [
+          "",
+          "煎蛋麵包",
+          "Fried egg on a bread roll",
+          7.5
+        ],
+        [
+          "",
+          "歐姆蛋",
+          "Omelette",
+          8.5
+        ],
+        [
+          "",
+          "雞肉湯",
+          "Chicken soup",
+          9
+        ],
+        [
+          "",
+          "雞肉總匯三明治",
+          "Chicken club sandwich",
+          9.5
+        ],
+        [
+          "",
+          "牛排三明治",
+          "Steak sandwich",
+          12
+        ],
+        [
+          "",
+          "烤起司三明治",
+          "Grilled cheese sandwich",
+          5
+        ]
+      ]
+    },
+    {
+      "name": [
+        "晚餐與甜點",
+        "Dinner & dessert"
+      ],
+      "items": [
+        [
+          "",
+          "荷式炸肉丸",
+          "Dutch bitterballen",
+          8
+        ],
+        [
+          "",
+          "維也納炸肉排",
+          "Wiener schnitzel",
+          23.5
+        ],
+        [
+          "",
+          "牛排薯條",
+          "Steak frites",
+          26.5
+        ],
+        [
+          "",
+          "招牌荷式蘋果派",
+          "Dutch apple pie",
+          null
+        ],
+        [
+          "",
+          "巴斯克起司蛋糕",
+          "Basque cheesecake",
+          7.5
+        ]
+      ]
+    }
+  ],
+  "foodhallen": [
+    {
+      "name": [
+        "各攤位代表料理（非統一菜單）",
+        "Vendor examples (no unified menu)"
+      ],
+      "items": [
+        [
+          "Santiago",
+          "西班牙小菜",
+          "Spanish tapas",
+          null
+        ],
+        [
+          "Toko Bumbu",
+          "印尼街頭料理",
+          "Indonesian street food",
+          null
+        ],
+        [
+          "The Butcher",
+          "漢堡",
+          "Burgers",
+          null
+        ],
+        [
+          "Renato’s",
+          "拿坡里風味披薩",
+          "Pizza",
+          null
+        ],
+        [
+          "The Ramen Shop",
+          "日本拉麵",
+          "Ramen",
+          null
+        ],
+        [
+          "Mer du Nord",
+          "海鮮",
+          "Fish and seafood",
+          null
+        ],
+        [
+          "Dim Sum Thing",
+          "港式點心",
+          "Dim sum",
+          null
+        ],
+        [
+          "Taqueria Lima",
+          "墨西哥街頭料理",
+          "Mexican street food",
+          null
+        ],
+        [
+          "Petit Gâteau",
+          "法式糕點",
+          "French pastries",
+          null
+        ]
+      ]
+    }
+  ],
+  "dudok": [
+    {
+      "name": [
+        "早餐、咖啡與甜點（參考品項）",
+        "Breakfast, coffee & pastries (examples)"
+      ],
+      "items": [
+        [
+          "",
+          "招牌荷式蘋果派",
+          "Dudok original apple pie",
+          null
+        ],
+        [
+          "",
+          "紅絲絨蛋糕",
+          "Red velvet cake",
+          null
+        ],
+        [
+          "",
+          "檸檬蛋白霜塔",
+          "Lemon meringue tart",
+          null
+        ],
+        [
+          "",
+          "可頌",
+          "Croissant",
+          null
+        ],
+        [
+          "",
+          "美式鬆餅",
+          "American pancakes",
+          null
+        ],
+        [
+          "",
+          "班尼迪克風味水波蛋",
+          "Eggs Dudok",
+          null
+        ],
+        [
+          "",
+          "咖啡",
+          "Coffee",
+          null
+        ]
+      ]
+    }
+  ],
+  "mar126": [
+    {
+      "name": [
+        "當日黑板菜單（依魚貨定價）",
+        "Daily blackboard menu (market prices)"
+      ],
+      "items": [
+        [
+          "",
+          "當日新鮮魚鐵板料理",
+          "Fresh fish cooked on the plancha",
+          null
+        ],
+        [
+          "",
+          "炸魚塊（當日實吃）",
+          "Fried fish bites (our order)",
+          null
+        ],
+        [
+          "",
+          "綜合沙拉",
+          "Mixed salad",
+          null
+        ],
+        [
+          "",
+          "薯條",
+          "Fries",
+          null
+        ],
+        [
+          "",
+          "烤蔬菜",
+          "Grilled vegetables",
+          null
+        ],
+        [
+          "",
+          "Texels 啤酒（當日實喝）",
+          "Texels beer (our drink)",
+          null
+        ]
+      ]
+    }
+  ],
+  "simonis": [
+    {
+      "name": [
+        "港口海鮮（參考品項）",
+        "Harbour seafood (examples)"
+      ],
+      "items": [
+        [
+          "",
+          "荷式炸魚塊",
+          "Kibbeling",
+          null
+        ],
+        [
+          "",
+          "當日鮮魚",
+          "Catch of the day",
+          null
+        ],
+        [
+          "",
+          "綜合海鮮",
+          "Seafood",
+          null
+        ],
+        [
+          "",
+          "鮮魚外帶",
+          "Fresh fish takeaway",
+          null
+        ]
+      ]
+    }
+  ],
+  "meme": [
+    {
+      "name": [
+        "佛蘭德斯家常菜",
+        "Flemish comfort food"
+      ],
+      "items": [
+        [
+          "",
+          "北海灰蝦可樂餅",
+          "Grey shrimp croquettes",
+          null
+        ],
+        [
+          "",
+          "佛蘭德斯啤酒燉肉佐薯條",
+          "Flemish beer stew with fries",
+          null
+        ],
+        [
+          "",
+          "起司可樂餅（當日實吃）",
+          "Cheese croquettes (our order)",
+          null
+        ],
+        [
+          "",
+          "焦糖烤布蕾",
+          "Crème brûlée",
+          null
+        ],
+        [
+          "",
+          "三道式套餐（Gault&Millau 公開參考）",
+          "Three-course set menu (Gault&Millau reference)",
+          43
+        ]
+      ]
+    }
+  ],
+  "poules": [
+    {
+      "name": [
+        "淡菜與比利時經典菜",
+        "Mussels & Belgian classics"
+      ],
+      "items": [
+        [
+          "",
+          "原味淡菜鍋",
+          "Natural mussels",
+          null
+        ],
+        [
+          "",
+          "白酒淡菜鍋",
+          "White wine mussels",
+          null
+        ],
+        [
+          "",
+          "布魯日啤酒淡菜",
+          "Bruges beer mussels",
+          null
+        ],
+        [
+          "",
+          "蝦與海鮮濃湯淡菜",
+          "Mussels with bisque and prawns",
+          null
+        ],
+        [
+          "",
+          "羅勒小番茄淡菜（當日實吃）",
+          "Mussels with basil and cherry tomatoes (our order)",
+          null
+        ],
+        [
+          "",
+          "啤酒燉牛肉",
+          "Flemish beef stew",
+          null
+        ],
+        [
+          "",
+          "半隻烤雞",
+          "Half chicken",
+          null
+        ],
+        [
+          "",
+          "海鮮湯",
+          "Fish soup",
+          null
+        ],
+        [
+          "",
+          "灰蝦可樂餅",
+          "Shrimp croquettes",
+          null
+        ],
+        [
+          "",
+          "巧克力慕斯",
+          "Chocolate mousse",
+          null
+        ]
+      ]
+    },
+    {
+      "name": [
+        "套餐",
+        "Set menus"
+      ],
+      "items": [
+        [
+          "",
+          "湯＋燉牛肉或半雞＋甜點或咖啡",
+          "Soup, stew or half chicken, mousse or coffee",
+          41.5
+        ],
+        [
+          "",
+          "湯＋菲力或鮭魚＋甜點或咖啡",
+          "Soup, steak mignon or salmon, mousse or Irish coffee",
+          48.5
+        ],
+        [
+          "",
+          "前菜＋淡菜或小鰨魚＋甜點",
+          "Starter, mussels or baby soles, dessert",
+          57
+        ]
+      ]
+    }
+  ],
+  "solbrun": [
+    {
+      "name": [
+        "當日用餐",
+        "Our lunch"
+      ],
+      "items": [
+        [
+          "",
+          "烤雜糧吐司三明治（內餡未確認）",
+          "Toasted multigrain sandwich (filling unconfirmed)",
+          null
+        ],
+        [
+          "",
+          "綜合蔬菜沙拉",
+          "Mixed vegetable salad",
+          null
+        ],
+        [
+          "",
+          "熱飲（品項未確認）",
+          "Hot drink (type unconfirmed)",
+          null
+        ],
+        [
+          "",
+          "小點心",
+          "Small sweet",
+          null
+        ]
+      ]
+    },
+    {
+      "name": [
+        "公開介紹中的餐點",
+        "Published food examples"
+      ],
+      "items": [
+        [
+          "",
+          "湯品",
+          "Soup",
+          null
+        ],
+        [
+          "",
+          "開放式烤吐司",
+          "Tartines",
+          null
+        ],
+        [
+          "",
+          "歐姆蛋",
+          "Omelettes",
+          null
+        ],
+        [
+          "",
+          "法式薄餅",
+          "Crêpes",
+          null
+        ],
+        [
+          "",
+          "比利時鬆餅",
+          "Waffles",
+          null
+        ],
+        [
+          "",
+          "冰淇淋",
+          "Ice cream",
+          null
+        ],
+        [
+          "",
+          "糕點與餅乾",
+          "Pastries and biscuits",
+          null
+        ],
+        [
+          "",
+          "各式茶飲",
+          "Selection of teas",
+          null
+        ]
+      ]
+    }
+  ]
+});
+travelMenus.duProgres.push({"name":["其他比利時經典菜","Other Belgian classics"],"items":[["","炸鮮蝦","Fried prawns",13.7],["","自製炸魚柳","Homemade fish fingers",15.7],["","灰蝦可樂餅（2 個）","Shrimp croquettes (2)",18.9],["","起司可樂餅（2 個）","Cheese croquettes (2)",16.4],["","比利時藍白牛排（200 g）","Belgian Blue steak (200 g)",26.8],["","菲力牛排（300 g）","Tenderloin steak (300 g)",35],["","雞胸佐沙拉薯條","Chicken breast with salad and fries",23.9],["","奶油雞肉酥皮盅","Chicken vol-au-vent",26.5],["","主廚牛肉塔塔","Chef’s steak tartare",27.1],["","番茄醬肉丸","Meatballs in tomato sauce",24]]});
+const restaurantDetails = [
+  {
+    "key": "jottum",
+    "aliases": [
+      "jottum"
+    ],
+    "rating": 4.5,
+    "count": 300,
+    "review": [
+      "分享式地中海小菜、親切服務與溫馨氣氛常獲好評；熱門時段建議訂位。",
+      "Shared Mediterranean tapas, warm service and a cosy setting are praised; reservations help at busy times."
+    ],
+    "menuUrl": "https://www.restaurant-jottum.nl/en/menus/",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "kontrast",
+    "aliases": [
+      "kafé kontrast",
+      "kafe kontrast"
+    ],
+    "rating": 4.4,
+    "count": 299,
+    "review": [
+      "北歐與印尼融合料理富創意；原實體店已結束營業，品牌改為快閃與活動。以下保留當時公開菜單作旅行回顧。",
+      "Creative Nordic-Indonesian fusion; the original restaurant has closed and the brand now runs pop-ups and events. Menu retained as a historical reference."
+    ],
+    "menuUrl": "https://www.kafekontrast.com/dinner-menu",
+    "statusUrl": "https://www.kafekontrast.com/",
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "winkel",
+    "aliases": [
+      "winkel 43"
+    ],
+    "rating": 4.5,
+    "count": 4711,
+    "review": [
+      "招牌蘋果派份量大、外皮酥香；熱門時段常要排隊，座位有限。",
+      "Generous, crisp-crusted apple pie; expect queues and limited seating at busy times."
+    ],
+    "menuUrl": "https://www.winkel43.nl/en/menu",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "zeroZero",
+    "aliases": [
+      "zero zero"
+    ],
+    "rating": 4.5,
+    "count": 59,
+    "review": [
+      "現做酸種麵包和義大利食材受好評；內用座位少，午間較容易排隊。",
+      "Fresh sourdough and Italian ingredients are praised; small seating area and lunchtime queues."
+    ],
+    "menuUrl": "https://cdn.sanity.io/files/t723oxrb/production/d04cc9c3713340e9949452c9c940242d65220d8e.pdf",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "foodhallen",
+    "aliases": [
+      "foodhallen",
+      "de hallen"
+    ],
+    "rating": 4.4,
+    "count": 23090,
+    "review": [
+      "選擇多，適合各自點餐一起用餐；熱門時段較吵、座位不易找。",
+      "Wide variety for groups; noisy and seating can be scarce at peak hours."
+    ],
+    "menuUrl": "https://foodhallen.nl/amsterdam?lang=en",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "bistroMesAmis",
+    "aliases": [
+      "bistro mes amis"
+    ],
+    "rating": 4.7,
+    "count": 205,
+    "review": [
+      "法式料理與酒單、細緻服務受好評；為較正式的晚餐選擇。",
+      "French cooking, wine and attentive service draw praise; a more formal dinner option."
+    ],
+    "menuUrl": "https://www.bistromesamis.nl/en/menucard/",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "dudok",
+    "aliases": [
+      "dudok"
+    ],
+    "rating": 3.9,
+    "count": 1141,
+    "review": [
+      "蘋果派、咖啡與歷史建築是亮點；尖峰時服務速度評價不一。",
+      "Apple pie, coffee and the historic building stand out; service speed receives mixed feedback."
+    ],
+    "menuUrl": "https://dudok.nl/rotterdam/",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "mar126",
+    "aliases": [
+      "mar126",
+      "fishnbites"
+    ],
+    "rating": 4.5,
+    "count": 8,
+    "review": [
+      "新鮮魚貨、現點鐵板料理獲好評；每日黑板菜單，現名 MAR126 的評價樣本少。",
+      "Fresh seafood and plancha cooking are praised; daily blackboard menu and a small review sample under the new name MAR126."
+    ],
+    "menuUrl": "https://www.fishnbites.com/menu",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "simonis",
+    "aliases": [
+      "simonis aan de haven"
+    ],
+    "rating": 3.9,
+    "count": 1871,
+    "review": [
+      "魚貨選擇多、港口休閒用餐；尖峰時可能排隊，環境偏熱鬧。",
+      "Large seafood selection and casual harbour dining; queues and bustle at peak times."
+    ],
+    "menuUrl": "https://www.simonisvis.nl/",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "duProgres",
+    "aliases": [
+      "du progres"
+    ],
+    "rating": 4.4,
+    "count": 2425,
+    "review": [
+      "本地經典菜、份量及服務受好評；位於熱門廣場，建議避開尖峰。",
+      "Local classics, portions and service are praised; busy central square location."
+    ],
+    "menuUrl": "https://www.duprogres.be/nl/menu",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "meme",
+    "aliases": [
+      "mémé gusta",
+      "meme gusta"
+    ],
+    "rating": 4.2,
+    "count": 438,
+    "review": [
+      "傳統佛蘭德斯家常菜、復古風格與燉肉廣受喜愛；熱門時段建議預約。",
+      "Traditional Flemish comfort food, retro decor and stew are favourites; reservations advised at busy times."
+    ],
+    "menuUrl": "https://www.gaultmillau.be/en/restaurants/meme-gusta-gent",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "poules",
+    "aliases": [
+      "poules moules"
+    ],
+    "rating": 4.1,
+    "count": 2285,
+    "review": [
+      "淡菜、薯條和比利時啤酒是熱門選擇；服務與價格感受因人而異。",
+      "Mussels, fries and Belgian beer are popular; service and value receive mixed feedback."
+    ],
+    "menuUrl": "https://www.poulesmoules.be/en/menu",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "wolfBrussels",
+    "aliases": [
+      "wolf food market",
+      "wolf sharing"
+    ],
+    "rating": 3.9,
+    "count": 619,
+    "review": [
+      "多國攤位與多人聚餐便利；食物品質、性價比與擁擠程度評價不一。",
+      "Convenient group dining with many cuisines; mixed views on food quality, value and crowds."
+    ],
+    "menuUrl": "https://wolf.be/en/bxl/food-drinks/",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "ommegang",
+    "aliases": [
+      "brasserie ommegang",
+      "ommegang"
+    ],
+    "rating": 4.5,
+    "count": 1838,
+    "review": [
+      "經典比利時菜、淡菜及熱情接待常獲好評；繁忙時段服務速度有異。",
+      "Belgian classics, mussels and welcoming service draw praise; service varies when busy."
+    ],
+    "menuUrl": "https://www.ommegang-brussels.com/en/menus/",
+    "statusUrl": null,
+    "source": [
+      "公開店家評分資料彙整 · 2026/12/26",
+      "Public business rating data · 2026/12/26"
+    ]
+  },
+  {
+    "key": "solbrun",
+    "aliases": [
+      "solbrun"
+    ],
+    "rating": 4.3,
+    "count": 962,
+    "review": [
+      "默茲河景、薄餅與鬆餅、親切服務常受好評；尖峰時可能等候較久。",
+      "Meuse river views, crêpes, waffles and friendly service are praised; waits can be longer at peak times."
+    ],
+    "menuUrl": "https://www.exploremeuse.be/details/RST-0B-00NG-018X%26type%3D261",
+    "statusUrl": null,
+    "source": [
+      "旅客提供 Google Maps 截圖",
+      "Traveler’s Google Maps screenshot"
+    ]
+  }
+];
