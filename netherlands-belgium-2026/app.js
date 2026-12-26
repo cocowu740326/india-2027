@@ -51,7 +51,7 @@ function badge(status) {
 const cities = [
   ["桃園","Taipei"],["阿姆斯特丹","Amsterdam"],["鹿特丹","Rotterdam"],["海牙","The Hague"],
   ["高達・台夫特","Gouda · Delft"],["根特","Ghent"],["布魯日","Bruges"],["布魯塞爾","Brussels"],
-  ["迪南","Dinant"],["馬斯垂克","Maastricht"],["烏特勒支","Utrecht"],["羊角村","Giethoorn"],
+  ["迪南・杜爾布伊","Dinant · Durbuy"],["馬斯垂克","Maastricht"],["烏特勒支","Utrecht"],["羊角村","Giethoorn"],
   ["阿姆斯特丹","Amsterdam"],["阿姆斯特丹","Amsterdam"],["阿姆斯特丹","Amsterdam"],
   ["阿姆斯特丹","Amsterdam"],["香港・桃園","Hong Kong · Taipei"]
 ];
@@ -122,22 +122,22 @@ function buildEvent(status, time, title, place, type, description, art, official
     figure.append(picture,node("figcaption","",t("image")));
     content.append(figure);
   }
-  if (extras?.photo) {
+  for (const photo of extras?.photos ?? (extras?.photo ? [extras] : [])) {
     const figure = node("figure", "spot-figure");
     const picture = node("img","spot-photo");
-    picture.src = extras.photo.startsWith("https://") ? extras.photo : "spots/" + extras.photo;
-    if (extras.photoFit === "contain") picture.classList.add("spot-photo-contain");
-    picture.alt = extras.caption[lang];
+    picture.src = photo.photo.startsWith("https://") ? photo.photo : "spots/" + photo.photo;
+    if (photo.photoFit === "contain") picture.classList.add("spot-photo-contain");
+    picture.alt = photo.caption[lang];
     picture.loading = "lazy";
     picture.decoding = "async";
-    const caption = node("figcaption","",extras.caption[lang]);
-    if (extras.credit) {
+    const caption = node("figcaption","",photo.caption[lang]);
+    if (photo.credit) {
       const source = node("a","",lang ? "Source" : "照片來源");
-      source.href = extras.credit;
-      const license = node("a","",extras.licenseName ?? "CC BY-SA 3.0");
-      license.href = extras.license;
+      source.href = photo.credit;
+      const license = node("a","",photo.licenseName ?? "CC BY-SA 3.0");
+      license.href = photo.license;
       caption.append(" · ",source);
-      if (extras.license) caption.append(" · ",license);
+      if (photo.license) caption.append(" · ",license);
     }
     figure.append(picture,caption);
     content.append(figure);

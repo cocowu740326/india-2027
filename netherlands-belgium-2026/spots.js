@@ -29,10 +29,6 @@ const sights = {
   "07-26": {
     1: [["景點","布魯塞爾大廣場","Grand Place","border-0","哥德式市政廳與雕飾華麗的行會建築圍住整座廣場。從拱廊方向走進廣場，先看屋頂金飾，再靠近看各棟的立面細節。","The Gothic town hall and ornate guildhalls enclose the square. Approach from the galleries, then look for gilded roof details and individual façades.","Grand Place Brussels"],["景點","皇家聖于貝爾拱廊","Royal Saint-Hubert Galleries","border-1","玻璃拱頂下是一整排巧克力店、咖啡館和櫥窗。拱廊就在大廣場周邊，適合接著走，也能避雨。","Chocolate shops and cafés sit beneath a long vaulted glass roof. The galleries are steps from Grand Place and make a covered continuation of the walk.","Royal Gallery of Saint Hubert Brussels"]]
   },
-  "07-27": {
-    2: [["景點","迪南城堡","Citadel of Dinant","border-3","城堡立在默茲河邊的岩壁上，往下看得到河道、彩色房屋與聖母教堂。由河岸回望則可把教堂塔樓和岩壁攝入同一個畫面。","The citadel sits on a cliff over the Meuse, looking down on the river, colourful houses and collegiate church. From the bank, the tower and cliff line up in one view.","Citadelle de Dinant"],["景點","戴高樂橋","Charles de Gaulle Bridge","museum-4","橋上可見彩色薩克斯風雕塑，呼應發明家阿道夫・薩克斯的家鄉。沿橋走到對岸，可回望教堂與城堡。","Colourful saxophone sculptures recall Adolphe Sax, the instrument’s inventor and a native of Dinant. Cross for a view back toward the church and citadel.","Pont Charles de Gaulle Dinant"]],
-    3: [["景點","杜爾布伊","Durbuy","border-4","比利時亞登一帶的河谷小鎮，舊城有窄巷和石造屋。自駕筆記把它列為河谷路線的備選停靠點。","A riverside Ardennes town with narrow lanes and stone houses. It appeared in the driving notes as an optional valley stop.","Durbuy Belgium"]]
-  },
   "07-28": {
     1: [["景點","聖彼得山北洞穴","North Caves, Sint Pietersberg","border-7","過去採石留下的地下通道。導覽沿石灰岩巷道進入山體，能看到人工開鑿的整齊切面。業者隔天寄來參觀後致謝信。","Guides lead visitors through limestone tunnels left by quarrying. The straight-cut walls show how the stone was worked. A follow-up email documents the visit.","North Caves Maastricht Underground"]],
     2: [["景點","天堂書店","Boekhandel Dominicanen","border-8","書店開在舊多明我會教堂裡，書架夾在石柱與高挑拱頂之間。從書架望向上方，仍能看到原本教堂的空間比例。","A bookshop fills a former Dominican church, with shelves between stone pillars and a high vaulted ceiling. Look up from the shelves to appreciate the church’s original proportions.","Boekhandel Dominicanen Maastricht"]]
