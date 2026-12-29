@@ -214,7 +214,8 @@ main.quick-open>:not(.trip-quick-panel){display:none}
 #trip-translate .translate-result{padding:12px;background:#f9ece0;border-radius:8px}
 #trip-translate .translate-result-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #trip-translate #trip-translate-audio{width:100%;margin-top:8px}
-#trip-translate .translate-result-head button{min-height:44px;white-space:nowrap}
+#trip-translate .translate-result-head button{display:inline-flex;align-items:center;gap:5px;min-height:44px;white-space:nowrap}
+#trip-translate #trip-translate-play svg{width:20px;height:20px;flex:none}
 #trip-translate output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15rem}
 </style><link href="./trip-ux.css?v=3" rel="stylesheet">
 <style>.event-labels{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;margin-bottom:5px}.event-labels .type{margin-bottom:0}.meal-rating{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0;line-height:1.4;font-size:.875rem}.meal-rating a{display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .5rem;border:1px solid #d8c7ac;border-radius:.42rem;background:#fffaf0;color:#54432a;text-underline-offset:.18em}.meal-rating a:hover{border-color:#8e6a36}.meal-rating a:focus-visible{outline:2px solid #755326;outline-offset:2px}.meal-photo-credit{font-size:.875rem;margin:-.2rem 0 .65rem;color:#5f5549}</style>
@@ -519,7 +520,7 @@ body.shopping-only-view header .language-switch{display:none}
     <div class="translate-result" hidden>
       <div class="translate-result-head">
         <strong>翻譯結果</strong>
-        <button type="button" id="trip-translate-play" aria-label="播放譯文">🔊 播放</button>
+        <button type="button" id="trip-translate-play" aria-label="播放譯文"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4.3 4.3 0 0 1 0 6m2.7-8.7a8.1 8.1 0 0 1 0 11.4"/></svg><span>播放</span></button>
       </div>
       <output dir="auto" aria-live="polite"></output>
       <audio id="trip-translate-audio" controls preload="none" aria-label="譯文音訊" hidden></audio>
@@ -664,7 +665,7 @@ document.addEventListener("click",function(event){
   let request, recognition, audioRequest, audioUrl;
 
   function setPlayLabel(label, accessibleLabel){
-    play.textContent = label;
+    play.querySelector('span').textContent = label;
     play.setAttribute("aria-label", accessibleLabel);
   }
 
@@ -677,7 +678,7 @@ document.addEventListener("click",function(event){
       audio.pause();
       audio.currentTime = 0;
     }
-    setPlayLabel("🔊 播放", "播放譯文");
+    setPlayLabel("播放", "播放譯文");
   }
 
   audio.addEventListener("play", function(){
@@ -686,7 +687,7 @@ document.addEventListener("click",function(event){
   });
   for (const event of ["ended", "pause"]) {
     audio.addEventListener(event, function(){
-      setPlayLabel("🔊 播放", "播放譯文");
+      setPlayLabel("播放", "播放譯文");
     });
   }
   audio.addEventListener("error", function(){
@@ -701,7 +702,7 @@ document.addEventListener("click",function(event){
       await audio.play();
     } catch (error) {
       if (currentUrl === audioUrl && error.name !== "AbortError") {
-        setPlayLabel("🔊 播放", "播放譯文");
+        setPlayLabel("播放", "播放譯文");
         status.textContent = "音檔已準備好，請再點一次播放。";
       }
     }
@@ -755,7 +756,7 @@ document.addEventListener("click",function(event){
       clearTimeout(timeout);
       if (audioRequest === controller) {
         audioRequest = null;
-        setPlayLabel("🔊 播放", "播放譯文");
+        setPlayLabel("播放", "播放譯文");
       }
     }
   });
