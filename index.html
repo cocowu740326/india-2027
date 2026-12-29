@@ -730,13 +730,17 @@ document.addEventListener("click",function(event){
     status.textContent = "已交換語言。請按「語音」讓對方回答。";
   });
 
-  form.addEventListener("input", resetResult);
+  form.addEventListener("input", function(event){
+    if (event.target === input && recognition) recognition.cancel({preserveInput:true});
+    resetResult();
+  });
   source.addEventListener("change", function(){
     if (recognition) recognition.cancel();
   });
 
   form.addEventListener("submit", async function(event){
     event.preventDefault();
+    if (recognition) recognition.cancel({preserveInput:true});
     resetResult();
     const original = input.value.trim();
     if (!original) { status.textContent = "請輸入文字或按語音。"; return; }
@@ -795,11 +799,13 @@ document.addEventListener("click",function(event){
       return;
     }
     resetResult();
-    const missing = "沒有辨識到文字。可再試一次，或改用「鍵盤聽寫」。";
     const previous = input.value;
+    const missing = previous.trim()
+      ? "這次沒有辨識到新句子。已還原原文，可以直接按「翻譯」或重新錄音。"
+      : "沒有辨識到文字。可再試一次，或改用「鍵盤聽寫」。";
     let session, timer, transcript = "";
     const controls = {
-      cancel() { finish("", false); },
+      cancel({preserveInput = false} = {}) { finish("", false, preserveInput); },
       stop() {
         clearTimeout(timer);
         status.textContent = "正在確認辨識結果…";
@@ -807,7 +813,7 @@ document.addEventListener("click",function(event){
         try { session.stop(); } catch (error) { finish(missing, true); }
       }
     };
-    function finish(message, useTranscript) {
+    function finish(message, useTranscript, preserveInput = false) {
       if (recognition !== controls) return;
       clearTimeout(timer);
       recognition = null;
@@ -818,11 +824,12 @@ document.addEventListener("click",function(event){
         input.value = transcript;
         form.requestSubmit();
       } else {
-        if (transcript) input.value = previous;
+        if (!preserveInput) input.value = previous;
         status.textContent = message;
       }
     }
     recognition = controls;
+    input.value = "";
     try {
       session = new SpeechRecognition();
       session.lang = speechLanguages[source.value];
@@ -832,8 +839,9 @@ document.addEventListener("click",function(event){
       };
       session.onresult = function(event){
         if (recognition !== controls) return;
-        transcript = Array.from(event.results, function(item){ return item[0].transcript; }).join(" ").trim();
-        if (!transcript) return;
+        const heard = Array.from(event.results, function(item){ return item[0].transcript; }).join(" ").trim();
+        if (!heard) return;
+        transcript = heard;
         input.value = transcript;
         status.textContent = "正在辨識…";
         if (event.results[event.results.length - 1].isFinal) finish(missing, true);
