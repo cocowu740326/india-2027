@@ -830,22 +830,30 @@ document.addEventListener("click",function(event){
     const missing = previous.trim()
       ? "這次沒有辨識到新句子。已還原原文，可以直接按「翻譯」或重新錄音。"
       : "沒有辨識到文字。可再試一次，或改用「鍵盤輸入」。";
+    const permissionHelp = "麥克風未開啟。若剛才按了取消，可點「重試語音」。如果沒有再詢問，請用 Safari 開啟本頁，在網站設定將「麥克風」改為「詢問」或「允許」，再試一次。";
     let session, timer, transcript = "";
+    let listening = false, stopping = false;
     const controls = {
       cancel({preserveInput = false} = {}) { finish("", false, preserveInput); },
       stop() {
+        if (!listening) {
+          finish("已取消語音。點「重試語音」可再試一次。", false, false, true);
+          return;
+        }
+        if (stopping) return;
+        stopping = true;
         clearTimeout(timer);
         status.textContent = "正在確認辨識結果…";
         timer = setTimeout(function(){ finish(missing, true); }, 2500);
         try { session.stop(); } catch (error) { finish(missing, true); }
       }
     };
-    function finish(message, useTranscript, preserveInput = false) {
+    function finish(message, useTranscript, preserveInput = false, retry = false) {
       if (recognition !== controls) return;
       clearTimeout(timer);
       recognition = null;
       mic.setAttribute("aria-pressed", "false");
-      micLabel.textContent = "語音";
+      micLabel.textContent = retry ? "重試語音" : "語音";
       try { session?.abort(); } catch (error) {}
       if (useTranscript && transcript) {
         input.value = transcript;
@@ -855,19 +863,32 @@ document.addEventListener("click",function(event){
         status.textContent = message;
       }
     }
+    function beginListening() {
+      if (recognition !== controls || listening) return;
+      listening = true;
+      clearTimeout(timer);
+      input.value = "";
+      status.textContent = "正在聆聽…請說一句話。";
+      micLabel.textContent = "說完了";
+      timer = setTimeout(function(){ controls.stop(); }, 12000);
+    }
+
     recognition = controls;
-    input.value = "";
     try {
       session = new SpeechRecognition();
       session.lang = speechLanguages[source.value];
       session.interimResults = true;
+      session.onaudiostart = beginListening;
       session.onspeechstart = function(){
-        if (recognition === controls) status.textContent = "偵測到語音，正在辨識…";
+        if (recognition !== controls) return;
+        beginListening();
+        status.textContent = "偵測到語音，正在辨識…";
       };
       session.onresult = function(event){
         if (recognition !== controls) return;
         const heard = Array.from(event.results, function(item){ return item[0].transcript; }).join(" ").trim();
         if (!heard) return;
+        beginListening();
         transcript = heard;
         input.value = transcript;
         status.textContent = "正在辨識…";
@@ -875,16 +896,18 @@ document.addEventListener("click",function(event){
       };
       session.onerror = function(event){
         const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
-        finish(denied ? "無法啟用麥克風。請檢查 Safari 的麥克風權限，或改用「鍵盤輸入」。" : missing, !denied);
+        finish(denied ? permissionHelp : missing, !denied, false, denied);
       };
-      session.onend = function(){ finish(missing, true); };
-      status.textContent = "正在聆聽…請說一句話。";
+      session.onend = function(){
+        finish(listening ? missing : permissionHelp, listening, false, !listening);
+      };
+      status.textContent = "正在開啟麥克風…如果跳出詢問，請選「允許」。";
       mic.setAttribute("aria-pressed", "true");
-      micLabel.textContent = "說完了";
-      timer = setTimeout(function(){ controls.stop(); }, 12000);
+      micLabel.textContent = "取消";
+      timer = setTimeout(function(){ finish(permissionHelp, false, false, true); }, 20000);
       session.start();
     } catch (error) {
-      finish("無法開始語音辨識，請改用「鍵盤輸入」。", false);
+      finish(permissionHelp, false, false, true);
     }
   });
 }());</script>
