@@ -205,6 +205,8 @@ main.quick-open>:not(.trip-quick-panel){display:none}
 #trip-translate .translate-status{margin:0}
 #trip-translate .translate-status:empty{display:none}
 #trip-translate .translate-result{padding:12px;background:#f9ece0;border-radius:8px}
+#trip-translate .translate-result-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#trip-translate .translate-result-head button{min-height:44px;white-space:nowrap}
 #trip-translate output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15rem}
 </style><link href="./trip-ux.css?v=3" rel="stylesheet">
 <style>.event-labels{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;margin-bottom:5px}.event-labels .type{margin-bottom:0}.meal-rating{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0;line-height:1.4;font-size:.875rem}.meal-rating a{display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .5rem;border:1px solid #d8c7ac;border-radius:.42rem;background:#fffaf0;color:#54432a;text-underline-offset:.18em}.meal-rating a:hover{border-color:#8e6a36}.meal-rating a:focus-visible{outline:2px solid #755326;outline-offset:2px}.meal-photo-credit{font-size:.875rem;margin:-.2rem 0 .65rem;color:#5f5549}</style>
@@ -491,7 +493,13 @@ body.shopping-only-view header .language-switch{display:none}
     </div>
     <button type="submit">翻譯</button>
     <p class="translate-status" role="status"></p>
-    <div class="translate-result" hidden><strong>翻譯結果</strong><output dir="auto" aria-live="polite"></output></div>
+    <div class="translate-result" hidden>
+      <div class="translate-result-head">
+        <strong>翻譯結果</strong>
+        <button type="button" id="trip-translate-play" aria-label="播放譯文">🔊 播放</button>
+      </div>
+      <output dir="auto" aria-live="polite"></output>
+    </div>
     <small>需連線。原文會傳送至 Google Cloud 翻譯服務。</small>
   </form>
 </section><section class="day trip-quick-panel" id="trip-tools" aria-labelledby="trip-tools-title"><h2 id="trip-tools-title">旅遊工具</h2><p class="quick-panel-intro">快速查看當地時間，或把旅途中看到的金額換算成台幣。</p><h3>當地時間</h3><div class="quick-card-grid quick-clock-grid"><article class="quick-card"><strong>台北</strong><time data-trip-tz="Asia/Taipei" class="quick-clock">—</time><div class="quick-meta">UTC+8</div></article><article class="quick-card"><strong>吉隆坡</strong><time data-trip-tz="Asia/Kuala_Lumpur" class="quick-clock">—</time><div class="quick-meta">與台灣同時</div></article><article class="quick-card"><strong>印度</strong><time data-trip-tz="Asia/Kolkata" class="quick-clock">—</time><div class="quick-meta">比台灣慢 2 小時 30 分</div></article><article class="quick-card"><strong>馬斯喀特</strong><time data-trip-tz="Asia/Muscat" class="quick-clock">—</time><div class="quick-meta">比台灣慢 4 小時</div></article></div><figure class="trip-route" id="trip-route">
@@ -582,9 +590,62 @@ document.addEventListener("click",function(event){
   const output = form.querySelector("output");
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const speechLanguages = {"zh-TW":"zh-TW", en:"en-US", hi:"hi-IN", ar:"ar-OM", ms:"ms-MY"};
-  let request, recognition;
+  const play = form.querySelector("#trip-translate-play");
+  const synth = window.speechSynthesis;
+  let request, recognition, speaking;
+
+  function clearPlayback(){
+    speaking = null;
+    play.textContent = "🔊 播放";
+    play.setAttribute("aria-label", "播放譯文");
+  }
+
+  function stopPlayback(){
+    if (!speaking) return;
+    clearPlayback();
+    synth.cancel();
+  }
+
+  play.addEventListener("click", function(){
+    if (speaking) { stopPlayback(); return; }
+    if (result.hidden || !output.textContent.trim() || recognition) return;
+    if (!synth || !window.SpeechSynthesisUtterance) {
+      status.textContent = "此瀏覽器無法朗讀譯文，可用 Safari 開啟。";
+      return;
+    }
+    const language = speechLanguages[output.lang] || output.lang;
+    const base = language.split("-")[0].toLowerCase();
+    const voices = synth.getVoices();
+    const voice = voices.find(item => item.lang.toLowerCase() === language.toLowerCase())
+      || voices.find(item => item.lang.toLowerCase().split("-")[0] === base
+        && (base !== "zh" || /-(TW|HK|Hant)(-|$)/i.test(item.lang)));
+    if (voices.length && !voice) {
+      status.textContent = "這部裝置沒有可用的目標語言語音，請直接出示譯文。";
+      return;
+    }
+    const utterance = new window.SpeechSynthesisUtterance(output.textContent);
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang || language;
+    utterance.onend = function(){ if (speaking === utterance) clearPlayback(); };
+    utterance.onerror = function(){
+      if (speaking !== utterance) return;
+      clearPlayback();
+      status.textContent = "無法朗讀這段譯文，請再試一次或直接出示譯文。";
+    };
+    status.textContent = "";
+    speaking = utterance;
+    play.textContent = "停止";
+    play.setAttribute("aria-label", "停止朗讀");
+    try { synth.speak(utterance); } catch (error) { utterance.onerror(); }
+  });
+
+  window.addEventListener("pagehide", stopPlayback);
+  window.addEventListener("hashchange", function(){
+    if (location.hash !== "#trip-translate") stopPlayback();
+  });
 
   function resetResult(){
+    stopPlayback();
     if (request) request.abort();
     result.hidden = true;
     output.textContent = "";
