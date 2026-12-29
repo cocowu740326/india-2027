@@ -208,6 +208,8 @@ main.quick-open>:not(.trip-quick-panel){display:none}
 #trip-translate-form:not([data-input-mode="keyboard"]) #trip-translate-mic,#trip-translate-form[data-input-mode="keyboard"] #trip-translate-dictation{background:#624137;color:#fff;border-color:#624137}
 #trip-translate .translate-status{margin:0}
 #trip-translate .translate-status:empty{display:none}
+#trip-translate #trip-translate-copy-link{min-height:44px;background:#fffaf1;color:#284655;font-size:.875rem}
+#trip-translate #trip-translate-page-link{width:100%;margin-top:8px;padding:8px;border:1px solid #d8c7ac;border-radius:8px;background:#fffaf1;color:#284655;font:inherit}
 #trip-translate .translate-result{padding:12px;background:#f9ece0;border-radius:8px}
 #trip-translate .translate-result-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #trip-translate #trip-translate-audio{width:100%;margin-top:8px}
@@ -508,6 +510,10 @@ body.shopping-only-view header .language-switch{display:none}
     </div>
     <button type="submit">翻譯</button>
     <p class="translate-status" role="status"></p>
+    <div id="trip-translate-mic-help" hidden>
+      <button type="button" id="trip-translate-copy-link">複製翻譯頁連結</button>
+      <input type="url" id="trip-translate-page-link" aria-label="翻譯頁連結" readonly hidden>
+    </div>
     <div class="translate-result" hidden>
       <div class="translate-result-head">
         <strong>翻譯結果</strong>
@@ -604,6 +610,24 @@ document.addEventListener("click",function(event){
   const micLabel = mic.querySelector("span");
   const keyboard = form.querySelector("#trip-translate-dictation");
   const status = form.querySelector(".translate-status");
+  const micHelp = form.querySelector("#trip-translate-mic-help");
+  const pageLink = form.querySelector("#trip-translate-page-link");
+  const permissionHelp = "麥克風未開啟。可以重試語音，或直接用「鍵盤輸入」。如果沒有再詢問，請複製連結到 Safari 開啟，再到網站設定允許麥克風。";
+
+  form.querySelector("#trip-translate-copy-link").addEventListener("click", async function(){
+    const url = new URL(location.pathname + "#trip-translate", location.origin).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      pageLink.hidden = true;
+      status.textContent = "已複製。請貼到 Safari 的網址列開啟。";
+    } catch (error) {
+      pageLink.value = url;
+      pageLink.hidden = false;
+      pageLink.focus();
+      pageLink.select();
+      status.textContent = "請長按下方連結，複製後貼到 Safari 的網址列。";
+    }
+  });
   const result = form.querySelector(".translate-result");
   const output = form.querySelector("output");
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -805,6 +829,8 @@ document.addEventListener("click",function(event){
   function setInputMode(mode) {
     form.dataset.inputMode = mode;
     keyboard.setAttribute("aria-pressed", String(mode === "keyboard"));
+    micHelp.hidden = true;
+    pageLink.hidden = true;
   }
 
   input.addEventListener("focus", function(){
@@ -822,7 +848,8 @@ document.addEventListener("click",function(event){
     if (recognition) { recognition.stop(); return; }
     setInputMode("voice");
     if (!SpeechRecognition) {
-      status.textContent = "此瀏覽器無法使用網頁語音。請用 Safari 開啟或改用「鍵盤輸入」。";
+      status.textContent = "目前的開啟方式無法使用網頁語音。可用「鍵盤輸入」，或複製連結到 Safari 試試。";
+      micHelp.hidden = false;
       return;
     }
     resetResult();
@@ -830,7 +857,6 @@ document.addEventListener("click",function(event){
     const missing = previous.trim()
       ? "這次沒有辨識到新句子。已還原原文，可以直接按「翻譯」或重新錄音。"
       : "沒有辨識到文字。可再試一次，或改用「鍵盤輸入」。";
-    const permissionHelp = "麥克風未開啟。若剛才按了取消，可點「重試語音」。如果沒有再詢問，請用 Safari 開啟本頁，在網站設定將「麥克風」改為「詢問」或「允許」，再試一次。";
     let session, timer, transcript = "";
     let listening = false, stopping = false;
     const controls = {
@@ -861,6 +887,7 @@ document.addEventListener("click",function(event){
       } else {
         if (!preserveInput) input.value = previous;
         status.textContent = message;
+        micHelp.hidden = message !== permissionHelp;
       }
     }
     function beginListening() {
