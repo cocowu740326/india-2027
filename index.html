@@ -63,10 +63,13 @@
 #trip-dates #trip-today[aria-current="location"],#trip-dates .prep-link[aria-current="location"]{background:#963d35;color:#fff}
 .day[id]{scroll-margin-top:70px}
 .day-step,.route-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.day-step{justify-content:space-between;margin:9px 0 12px}
+.day-step{justify-content:space-between;margin:0 0 3px}
+.day .day-step+.daily-poster{margin-top:0;margin-bottom:12px}
 .day-step>a:first-child:last-child:not(.next){margin-right:auto}
 .day-step>a.next{margin-left:auto}
-.day-step>a,.route-actions>a{display:inline-flex;align-items:center;min-height:42px;padding:5px 11px;border:1px solid #235c5980;border-radius:9px;color:#1b514e;background:#f6fbf8;text-decoration:none;font-size:13px;line-height:1.3}
+.day-step>a{display:inline-flex;align-items:center;min-height:44px;padding:0 3px;color:#1b514e;text-decoration:none;font-size:13px;line-height:1.3}
+.day-step>a:hover{text-decoration:underline;text-underline-offset:3px}
+.route-actions>a{display:inline-flex;align-items:center;min-height:42px;padding:5px 11px;border:1px solid #235c5980;border-radius:9px;color:#1b514e;background:#f6fbf8;text-decoration:none;font-size:13px;line-height:1.3}
 .route-actions{margin:8px 0}
 .route-actions .driver{background:#205c59;color:#fff}
 .route-actions .pending{background:#fff4d9;color:#674613;border-color:#ad773b}
