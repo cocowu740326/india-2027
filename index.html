@@ -202,9 +202,10 @@ main.quick-open>:not(.trip-quick-panel){display:none}
 #trip-translate .translate-input{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
 #trip-translate .translate-input button{min-height:44px;white-space:nowrap}
 #trip-translate .translate-voice{display:grid;gap:6px}
-#trip-translate .translate-voice button{width:100%}
-#trip-translate #trip-translate-dictation{background:#fffaf1;color:#284655;font-size:.85rem}
-#trip-translate .translate-input button[aria-pressed="true"]{background:#284655}
+#trip-translate .translate-voice button{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;background:#fffaf1;color:#284655}
+#trip-translate #trip-translate-dictation{font-size:.85rem}
+#trip-translate .translate-voice svg{width:20px;height:20px;flex:none}
+#trip-translate-form:not([data-input-mode="keyboard"]) #trip-translate-mic,#trip-translate-form[data-input-mode="keyboard"] #trip-translate-dictation{background:#624137;color:#fff;border-color:#624137}
 #trip-translate .translate-status{margin:0}
 #trip-translate .translate-status:empty{display:none}
 #trip-translate .translate-result{padding:12px;background:#f9ece0;border-radius:8px}
@@ -503,7 +504,7 @@ body.shopping-only-view header .language-switch{display:none}
     </div>
     <div class="translate-input">
       <label>要翻譯的文字<textarea name="text" rows="3" dir="auto" placeholder="例如：請問可以刷卡嗎？"></textarea></label>
-      <div class="translate-voice"><button type="button" id="trip-translate-mic" aria-pressed="false">🎙️ 語音</button><button type="button" id="trip-translate-dictation">鍵盤聽寫</button></div>
+      <div class="translate-voice"><button type="button" id="trip-translate-mic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6.5 11v.5a5.5 5.5 0 0 0 11 0V11M12 17v4m-3 0h6M3 8v5m18-5v5"/></svg><span>語音</span></button><button type="button" id="trip-translate-dictation" aria-pressed="false">鍵盤輸入</button></div>
     </div>
     <button type="submit">翻譯</button>
     <p class="translate-status" role="status"></p>
@@ -600,6 +601,8 @@ document.addEventListener("click",function(event){
   const target = form.elements.tl;
   const input = form.elements.text;
   const mic = form.querySelector("#trip-translate-mic");
+  const micLabel = mic.querySelector("span");
+  const keyboard = form.querySelector("#trip-translate-dictation");
   const status = form.querySelector(".translate-status");
   const result = form.querySelector(".translate-result");
   const output = form.querySelector("output");
@@ -799,23 +802,34 @@ document.addEventListener("click",function(event){
     }
   });
 
-  form.querySelector("#trip-translate-dictation").addEventListener("click", function(){
+  function setInputMode(mode) {
+    form.dataset.inputMode = mode;
+    keyboard.setAttribute("aria-pressed", String(mode === "keyboard"));
+  }
+
+  input.addEventListener("focus", function(){
     if (recognition) recognition.cancel();
+    setInputMode("keyboard");
+  });
+
+  keyboard.addEventListener("click", function(){
+    setInputMode("keyboard");
     input.focus();
-    status.textContent = "按鍵盤上的麥克風說話，完成後按「翻譯」。";
+    status.textContent = "可用鍵盤打字，或按鍵盤上的麥克風聽寫。完成後按「翻譯」。";
   });
 
   mic.addEventListener("click", function(){
     if (recognition) { recognition.stop(); return; }
+    setInputMode("voice");
     if (!SpeechRecognition) {
-      status.textContent = "此瀏覽器無法使用網頁語音。請用 Safari 開啟或改用「鍵盤聽寫」。";
+      status.textContent = "此瀏覽器無法使用網頁語音。請用 Safari 開啟或改用「鍵盤輸入」。";
       return;
     }
     resetResult();
     const previous = input.value;
     const missing = previous.trim()
       ? "這次沒有辨識到新句子。已還原原文，可以直接按「翻譯」或重新錄音。"
-      : "沒有辨識到文字。可再試一次，或改用「鍵盤聽寫」。";
+      : "沒有辨識到文字。可再試一次，或改用「鍵盤輸入」。";
     let session, timer, transcript = "";
     const controls = {
       cancel({preserveInput = false} = {}) { finish("", false, preserveInput); },
@@ -831,7 +845,7 @@ document.addEventListener("click",function(event){
       clearTimeout(timer);
       recognition = null;
       mic.setAttribute("aria-pressed", "false");
-      mic.textContent = "🎙️ 語音";
+      micLabel.textContent = "語音";
       try { session?.abort(); } catch (error) {}
       if (useTranscript && transcript) {
         input.value = transcript;
@@ -861,16 +875,16 @@ document.addEventListener("click",function(event){
       };
       session.onerror = function(event){
         const denied = event.error === "not-allowed" || event.error === "service-not-allowed";
-        finish(denied ? "無法啟用麥克風。請檢查 Safari 的麥克風權限，或改用「鍵盤聽寫」。" : missing, !denied);
+        finish(denied ? "無法啟用麥克風。請檢查 Safari 的麥克風權限，或改用「鍵盤輸入」。" : missing, !denied);
       };
       session.onend = function(){ finish(missing, true); };
       status.textContent = "正在聆聽…請說一句話。";
       mic.setAttribute("aria-pressed", "true");
-      mic.textContent = "說完了";
+      micLabel.textContent = "說完了";
       timer = setTimeout(function(){ controls.stop(); }, 12000);
       session.start();
     } catch (error) {
-      finish("無法開始語音辨識，請改用「鍵盤聽寫」。", false);
+      finish("無法開始語音辨識，請改用「鍵盤輸入」。", false);
     }
   });
 }());</script>
