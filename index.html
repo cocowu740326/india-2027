@@ -208,7 +208,8 @@ main.quick-open>:not(.trip-quick-panel){display:none}
 #trip-translate-form:not([data-input-mode="keyboard"]) #trip-translate-mic,#trip-translate-form[data-input-mode="keyboard"] #trip-translate-dictation{background:#624137;color:#fff;border-color:#624137}
 #trip-translate .translate-status{margin:0}
 #trip-translate .translate-status:empty{display:none}
-#trip-translate #trip-translate-copy-link{min-height:44px;background:#fffaf1;color:#284655;font-size:.875rem}
+#trip-translate #trip-translate-mic-help:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
+#trip-translate #trip-translate-mic-help button{min-height:44px;background:#fffaf1;color:#284655;font-size:.875rem}
 #trip-translate #trip-translate-page-link{width:100%;margin-top:8px;padding:8px;border:1px solid #d8c7ac;border-radius:8px;background:#fffaf1;color:#284655;font:inherit}
 #trip-translate .translate-result{padding:12px;background:#f9ece0;border-radius:8px}
 #trip-translate .translate-result-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -511,6 +512,7 @@ body.shopping-only-view header .language-switch{display:none}
     <button type="submit">翻譯</button>
     <p class="translate-status" role="status"></p>
     <div id="trip-translate-mic-help" hidden>
+      <button type="button" id="trip-translate-test-mic">測試麥克風</button>
       <button type="button" id="trip-translate-copy-link">複製翻譯頁連結</button>
       <input type="url" id="trip-translate-page-link" aria-label="翻譯頁連結" readonly hidden>
     </div>
@@ -612,7 +614,32 @@ document.addEventListener("click",function(event){
   const status = form.querySelector(".translate-status");
   const micHelp = form.querySelector("#trip-translate-mic-help");
   const pageLink = form.querySelector("#trip-translate-page-link");
-  const permissionHelp = "麥克風未開啟。可以重試語音，或直接用「鍵盤輸入」。如果沒有再詢問，請複製連結到 Safari 開啟，再到網站設定允許麥克風。";
+  const permissionHelp = "語音辨識未能啟動。如果已允許麥克風，可點「測試麥克風」確認網頁是否能取用。";
+  const testMic = form.querySelector("#trip-translate-test-mic");
+
+  testMic.addEventListener("click", async function(){
+    if (!navigator.mediaDevices?.getUserMedia) {
+      status.textContent = "目前的開啟方式不提供網頁麥克風測試。可用「鍵盤輸入」或在 Safari 試試。";
+      return;
+    }
+    testMic.disabled = true;
+    status.textContent = "正在測試網頁能否取用麥克風…";
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      for (const track of stream.getTracks()) track.stop();
+      if (!micHelp.hidden) {
+        status.textContent = "網頁可以取用麥克風，但語音辨識未能啟動。可以點「鍵盤輸入」，再用 iPhone 鍵盤上的麥克風聽寫。";
+      }
+    } catch (error) {
+      if (!micHelp.hidden) {
+        status.textContent = error.name === "NotAllowedError" || error.name === "SecurityError"
+          ? "目前的網頁無法取得麥克風權限。可先用「鍵盤輸入」，再用 iPhone 鍵盤上的麥克風。"
+          : "目前無法取用麥克風。可先用「鍵盤輸入」打字。";
+      }
+    } finally {
+      testMic.disabled = false;
+    }
+  });
 
   form.querySelector("#trip-translate-copy-link").addEventListener("click", async function(){
     const url = new URL(location.pathname + "#trip-translate", location.origin).href;
