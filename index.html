@@ -592,10 +592,15 @@ document.addEventListener("click",function(event){
   const speechLanguages = {"zh-TW":"zh-TW", en:"en-US", hi:"hi-IN", ar:"ar-OM", ms:"ms-MY"};
   const play = form.querySelector("#trip-translate-play");
   const synth = window.speechSynthesis;
-  let request, recognition, speaking;
+  let request, recognition, speaking, playbackTimer, previousAudioType;
 
   function clearPlayback(){
+    clearTimeout(playbackTimer);
     speaking = null;
+    if (previousAudioType !== undefined) {
+      try { navigator.audioSession.type = previousAudioType; } catch (error) {}
+      previousAudioType = undefined;
+    }
     play.textContent = "🔊 播放";
     play.setAttribute("aria-label", "播放譯文");
   }
@@ -615,7 +620,7 @@ document.addEventListener("click",function(event){
     }
     const language = speechLanguages[output.lang] || output.lang;
     const base = language.split("-")[0].toLowerCase();
-    const voices = synth.getVoices();
+    const voices = synth.getVoices().slice().sort((a, b) => Number(b.localService) - Number(a.localService));
     const voice = voices.find(item => item.lang.toLowerCase() === language.toLowerCase())
       || voices.find(item => item.lang.toLowerCase().split("-")[0] === base
         && (base !== "zh" || /-(TW|HK|Hant)(-|$)/i.test(item.lang)));
@@ -626,16 +631,39 @@ document.addEventListener("click",function(event){
     const utterance = new window.SpeechSynthesisUtterance(output.textContent);
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang || language;
-    utterance.onend = function(){ if (speaking === utterance) clearPlayback(); };
+    const audioHint = "如果聽不到，請調高媒體音量、關閉靜音，並確認聲音沒有傳到藍牙耳機。";
+    utterance.volume = 1;
+    utterance.onstart = function(){
+      if (speaking !== utterance) return;
+      clearTimeout(playbackTimer);
+      status.textContent = "正在朗讀…";
+    };
+    utterance.onend = function(){
+      if (speaking !== utterance) return;
+      clearPlayback();
+      status.textContent = audioHint;
+    };
     utterance.onerror = function(){
       if (speaking !== utterance) return;
       clearPlayback();
-      status.textContent = "無法朗讀這段譯文，請再試一次或直接出示譯文。";
+      status.textContent = "無法啟動朗讀。請用 Safari 開啟再試。";
     };
-    status.textContent = "";
+    try {
+      if (navigator.audioSession) {
+        previousAudioType = navigator.audioSession.type;
+        navigator.audioSession.type = "playback";
+      }
+      if (synth.paused) synth.resume();
+    } catch (error) {}
     speaking = utterance;
     play.textContent = "停止";
     play.setAttribute("aria-label", "停止朗讀");
+    status.textContent = "正在啟動朗讀…";
+    playbackTimer = setTimeout(function(){
+      if (speaking !== utterance) return;
+      stopPlayback();
+      status.textContent = "朗讀沒有啟動。請用 Safari 開啟再試。" + audioHint;
+    }, 4500);
     try { synth.speak(utterance); } catch (error) { utterance.onerror(); }
   });
 
